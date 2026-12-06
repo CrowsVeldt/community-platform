@@ -2,7 +2,7 @@ import { UserRole } from 'oa-shared';
 import { Link } from 'react-router';
 import { useProfileStore } from 'src/stores/Profile/profile.store';
 import { Button, Flex, Heading, Text } from 'theme-ui';
-
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import DraftButton from '../common/Drafts/DraftButton';
 import { headings, listing } from './labels';
 
@@ -46,6 +46,17 @@ export const NewsListHeader = (props: IProps) => {
             </Heading>
             <Text sx={{ fontSize: [3, 5], color: 'grey' }}>{headings.tagline}</Text>
           </>
+        )}
+        {profile ? (
+          <ToggleGroup>
+            <ToggleGroupItem>Members</ToggleGroupItem>
+            <ToggleGroupItem>Public</ToggleGroupItem>
+          </ToggleGroup>
+        ) : (
+          <ToggleGroup>
+            <ToggleGroupItem variant="ghost">Members</ToggleGroupItem>
+            <ToggleGroupItem>Public</ToggleGroupItem>
+          </ToggleGroup>
         )}
       </Flex>
       {isUserAuthorized([UserRole.ADMIN, UserRole.EDITOR]) && (
